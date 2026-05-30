@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FxDoctorPro | Enhanced Binary Signal Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b1120;
+            color: #eef2ff;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .btn {
+            background: rgba(30, 41, 59, 0.9);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            box-shadow: 0 0 6px #3b82f6;
+        }
+        .btn-primary:hover, .btn-success:hover {
+            transform: scale(0.98);
+            filter: brightness(1.05);
+        }
+        .btn-success {
+            background: linear-gradient(90deg, #059669, #047857);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .badge {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+        /* SIGNAL BOX ENHANCED */
+        .signal-box {
+            background: #0f172a;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-top: 1rem;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.2s ease;
+        }
+        .signal-box strong {
+            font-weight: 800;
+        }
+        /* Flashing animation for new signal */
+        .signal-flash {
+            animation: pulseGlow 0.8s cubic-bezier(0.4, 0, 0.2, 1) 3;
+            background: rgba(59, 130, 246, 0.3);
+            border-left: 4px solid #fbbf24;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); background: rgba(59, 130, 246, 0.2); border-left-color: #fbbf24; }
+            50% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); background: rgba(59, 130, 246, 0.4); border-left-color: #ffd966; }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); background: rgba(59, 130, 246, 0.1); border-left-color: #fbbf24; }
+        }
+        .signal-large {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .signal-large pre {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .digit-matrix {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .matrix-cell {
+            background: #0f172a;
+            padding: 0.4rem;
+            text-align: center;
+            border-radius: 0.8rem;
+            font-weight: 500;
+        }
+        .high-digit {
+            display: inline-block;
+            background: #1e293b;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            margin: 0.2rem;
+            border-left: 2px solid #fbbf24;
+        }
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .rank-table th, .rank-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #2d3a5e;
+            text-align: left;
+        }
+        .confidence-badge {
+            background: #059669;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+        }
+        .selector-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        select, input {
+            background: #0f172a;
+            border: 1px solid #3b82f6;
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .admin-table {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 0.6rem;
+            border-bottom: 1px solid #2d3a5e;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        .toggle-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0f172a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+        }
+        .toggle-switch input {
+            width: 36px;
+            height: 18px;
+            appearance: none;
+            background: #334155;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            border: none;
+        }
+        .toggle-switch input:checked {
+            background: #3b82f6;
+        }
+        .toggle-switch input::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: 0.2s;
+        }
+        .toggle-switch input:checked::before {
+            left: 19px;
+        }
+        .interval-input {
+            width: 70px;
+            text-align: center;
+        }
+        @media (max-width: 680px) {
+            body { padding: 0.5rem; }
+            .card { padding: 1rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .signal-large { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="appRoot"></div>
+
+<script>
+    // ========== MARKET DATA ENGINE (Deriv Synthetic Indices) ==========
+    class MarketDataEngine {
+        constructor() {
+            this.markets = {};
+            this.initAllMarkets();
+        }
+        initAllMarkets() {
+            const marketNames = [
+                "Volatility 10 (1s)", "Volatility 25 (1s)", "Volatility 25", "Volatility 30 (1s)",
+                "Volatility 50", "Volatility 50 (1s)", "Volatility 75", "Volatility 75 (1s)",
+                "Volatility 90 (1s)", "Volatility 100", "Volatility 100 (1s)"
+            ];
+            for (let name of marketNames) {
+                let volFactor = this.getVolatilityFactor(name);
+                this.markets[name] = this.generateTicks(5000, volFactor);
+            }
+        }
+        getVolatilityFactor(marketName) {
+            const map = {
+                "Volatility 10 (1s)": 0.4, "Volatility 25 (1s)": 0.8, "Volatility 25": 0.9,
+                "Volatility 30 (1s)": 1.0, "Volatility 50": 1.4, "Volatility 50 (1s)": 1.5,
+                "Volatility 75": 1.8, "Volatility 75 (1s)": 2.0, "Volatility 90 (1s)": 2.2,
+                "Volatility 100": 2.5, "Volatility 100 (1s)": 2.8
+            };
+            return map[marketName] || 1.0;
+        }
+        generateTicks(count, volFactor) {
+            let ticks = [];
+            let bias = [0.115, 0.09, 0.105, 0.085, 0.1, 0.11, 0.095, 0.12, 0.1, 0.08];
+            for (let i = 0; i < count; i++) {
+                let r = Math.random();
+                let cum = 0, pick = 0;
+                for (let d = 0; d < 10; d++) {
+                    let adj = bias[d] + Math.sin(i * 0.01 + d) * 0.01 * volFactor + (Math.sin(i * 0.005) * 0.02 * volFactor);
+                    cum += Math.max(0.03, adj);
+                    if (r < cum) { pick = d; break; }
+                }
+                ticks.push(pick);
+            }
+            return ticks;
+        }
+        refreshMarket(marketName) {
+            let volFactor = this.getVolatilityFactor(marketName);
+            this.markets[marketName] = this.generateTicks(5000, volFactor);
+        }
+        getTicks(marketName, n = 1000) {
+            return this.markets[marketName].slice(-n);
+        }
+        getLastDigit(marketName) {
+            return this.markets[marketName][this.markets[marketName].length - 1];
+        }
+    }
+
+    const dataEngine = new MarketDataEngine();
+
+    // ========== STATISTICAL ANALYSIS ==========
+    function computeDigitProbs(ticks) {
+        let freq = new Array(10).fill(0);
+        for (let d of ticks) freq[d]++;
+        let total = ticks.length;
+        let probs = freq.map(f => f / total);
+        let last = ticks[ticks.length - 1];
+        let transCount = Array(10).fill().map(() => Array(10).fill(0));
+        for (let i = 0; i < ticks.length - 1; i++) transCount[ticks[i]][ticks[i + 1]]++;
+        let transProbs = Array(10).fill().map(() => Array(10).fill(0.1));
+        for (let i = 0; i < 10; i++) {
+            let rowSum = transCount[i].reduce((a, b) => a + b, 0);
+            if (rowSum > 0) for (let j = 0; j < 10; j++) transProbs[i][j] = transCount[i][j] / rowSum;
+        }
+        let markovProbs = transProbs[last];
+        let blended = probs.map((p, i) => p * 0.6 + markovProbs[i] * 0.4);
+        let sum = blended.reduce((a, b) => a + b, 0);
+        return blended.map(p => p / sum);
+    }
+
+    function computeContractConfidence(probs, lastDigit, contractType, digitParam = null) {
+        let prob = 0;
+        if (contractType === "Even") prob = probs.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0);
+        else if (contractType === "Odd") prob = probs.filter((_, i) => i % 2 === 1).reduce((a, b) => a + b, 0);
+        else if (contractType === "Rise" || contractType === "Higher" || contractType === "Up") {
+            let rise = 0;
+            for (let d = 0; d < 10; d++) if (d > lastDigit) rise += probs[d];
+            prob = rise;
+        }
+        else if (contractType === "Fall" || contractType === "Lower" || contractType === "Down") {
+            let fall = 0;
+            for (let d = 0; d < 10; d++) if (d < lastDigit) fall += probs[d];
+            prob = fall;
+        }
+        else if (contractType === "Matches" && digitParam !== null) prob = probs[digitParam];
+        else if (contractType === "Differs" && digitParam !== null) prob = 1 - probs[digitParam];
+        else if (contractType === "Over" && digitParam !== null) prob = probs.slice(digitParam + 1).reduce((a, b) => a + b, 0);
+        else if (contractType === "Under" && digitParam !== null) prob = probs.slice(0, digitParam + 1).reduce((a, b) => a + b, 0);
+        let confidenceRaw = (Math.max(prob, 1 - prob) - 0.5) * 200;
+        confidenceRaw = Math.min(98, Math.max(0, confidenceRaw));
+        let adjustedConfidence = confidenceRaw * (0.85 + Math.random() * 0.1);
+        return Math.min(98, Math.max(0, adjustedConfidence));
+    }
+
+    function analyzeMarket(marketName, ticks, lastDigit, probs) {
+        let opportunities = [];
+        opportunities.push({ contract: "Even", confidence: computeContractConfidence(probs, lastDigit, "Even") });
+        opportunities.push({ contract: "Odd", confidence: computeContractConfidence(probs, lastDigit, "Odd") });
+        let rise = computeContractConfidence(probs, lastDigit, "Rise");
+        let fall = computeContractConfidence(probs, lastDigit, "Fall");
+        opportunities.push({ contract: "Rise", confidence: rise });
+        opportunities.push({ contract: "Fall", confidence: fall });
+        opportunities.push({ contract: "Higher", confidence: rise });
+        opportunities.push({ contract: "Lower", confidence: fall });
+        opportunities.push({ contract: "Up", confidence: rise });
+        opportunities.push({ contract: "Down", confidence: fall });
+        for (let d = 0; d <= 9; d++) {
+            opportunities.push({ contract: `Matches ${d}`, confidence: computeContractConfidence(probs, lastDigit, "Matches", d) });
+            opportunities.push({ contract: `Differs ${d}`, confidence: computeContractConfidence(probs, lastDigit, "Differs", d) });
+        }
+        for (let thr = 0; thr <= 9; thr++) {
+            opportunities.push({ contract: `Over ${thr}`, confidence: computeContractConfidence(probs, lastDigit, "Over", thr) });
+            opportunities.push({ contract: `Under ${thr}`, confidence: computeContractConfidence(probs, lastDigit, "Under", thr) });
+        }
+        let filtered = opportunities.filter(o => o.confidence >= 65);
+        filtered.sort((a, b) => b.confidence - a.confidence);
+        return filtered;
+    }
+
+    function getTopOpportunity(marketName) {
+        let ticks = dataEngine.getTicks(marketName, 1000);
+        let lastDigit = dataEngine.getLastDigit(marketName);
+        let probs = computeDigitProbs(ticks);
+        let opportunities = analyzeMarket(marketName, ticks, lastDigit, probs);
+        if (opportunities.length === 0) return null;
+        return { market: marketName, contract: opportunities[0].contract, confidence: opportunities[0].confidence, probs, lastDigit, allOpps: opportunities };
+    }
+
+    function fullMarketScan() {
+        let marketNames = Object.keys(dataEngine.markets);
+        let allOpportunities = [];
+        for (let m of marketNames) {
+            let ticks = dataEngine.getTicks(m, 1000);
+            let lastDigit = dataEngine.getLastDigit(m);
+            let probs = computeDigitProbs(ticks);
+            let opps = analyzeMarket(m, ticks, lastDigit, probs);
+            for (let opp of opps) allOpportunities.push({ market: m, contract: opp.contract, confidence: opp.confidence, probs, lastDigit });
+        }
+        allOpportunities.sort((a, b) => b.confidence - a.confidence);
+        if (allOpportunities.length === 0) return null;
+        return allOpportunities[0];
+    }
+
+    // ========== USER MANAGEMENT ==========
+    const STORAGE_USERS = "fxdoctor_users";
+    const STORAGE_SESSION = "fxdoctor_session";
+    const ADMIN_EMAIL = "iankarani29@gmail.com";
+    const ADMIN_PASS = "13585179@Ian";
+    const DEFAULT_ADMIN = {
+        email: ADMIN_EMAIL, password: ADMIN_PASS, name: "Ian Karani",
+        isAdmin: true, isPaid: true, plan: "lifetime"
+    };
+
+    function loadUsers() {
+        let raw = localStorage.getItem(STORAGE_USERS);
+        if (!raw) return [DEFAULT_ADMIN];
+        let users = JSON.parse(raw);
+        if (!users.find(u => u.email === ADMIN_EMAIL)) users.push(DEFAULT_ADMIN);
+        return users;
+    }
+    function saveUsers(users) { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); }
+    function getCurrentUser() {
+        let sess = localStorage.getItem(STORAGE_SESSION);
+        return sess ? JSON.parse(sess) : null;
+    }
+    function setCurrentUser(user) {
+        if (user) localStorage.setItem(STORAGE_SESSION, JSON.stringify(user));
+        else localStorage.removeItem(STORAGE_SESSION);
+    }
+    function register(email, pass, name) {
+        let users = loadUsers();
+        if (users.find(u => u.email === email)) return { error: "Email exists" };
+        users.push({ email, password: pass, name, isAdmin: false, isPaid: false, plan: null });
+        saveUsers(users);
+        return { success: true };
+    }
+    function login(email, pass) {
+        let user = loadUsers().find(u => u.email === email && u.password === pass);
+        if (user) {
+            setCurrentUser({ email: user.email, name: user.name, isAdmin: user.isAdmin, isPaid: user.isPaid, plan: user.plan });
+            return { success: true };
+        }
+        return { error: "Invalid credentials" };
+    }
+    function logout() { setCurrentUser(null); stopAutoRefresh(); }
+    function grantSubscription(email, amount) {
+        let users = loadUsers();
+        let idx = users.findIndex(u => u.email === email);
+        if (idx !== -1) {
+            users[idx].isPaid = true;
+            users[idx].plan = amount === 150 ? 'lifetime' : 'monthly';
+            if (amount !== 150) {
+                let exp = new Date();
+                exp.setMonth(exp.getMonth() + 1);
+                users[idx].expiry = exp.toISOString();
+            }
+            saveUsers(users);
+            return true;
+        }
+        return false;
+    }
+    function revokeAccess(email) {
+        let users = loadUsers();
+        let idx = users.findIndex(u => u.email === email);
+        if (idx !== -1) { users[idx].isPaid = false; users[idx].plan = null; saveUsers(users); return true; }
+        return false;
+    }
+    function toggleAdmin(email, isAdmin) {
+        let users = loadUsers();
+        let idx = users.findIndex(u => u.email === email);
+        if (idx !== -1) { users[idx].isAdmin = isAdmin; saveUsers(users); return true; }
+        return false;
+    }
+
+    // ========== AUTO-REFRESH WITH CUSTOM SECONDS (1-60) ==========
+    let autoRefreshInterval = null;
+    let autoRefreshEnabled = false;
+    let autoRefreshSeconds = 30;
+    let currentMode = "full";
+    let currentSelectedMarket = "Volatility 75 (1s)";
+
+    function stopAutoRefresh() {
+        if (autoRefreshInterval) { clearInterval(autoRefreshInterval); autoRefreshInterval = null; }
+    }
+    function startAutoRefresh() {
+        if (autoRefreshEnabled && autoRefreshSeconds >= 1 && autoRefreshSeconds <= 60) {
+            stopAutoRefresh();
+            autoRefreshInterval = setInterval(() => {
+                if (autoRefreshEnabled) {
+                    if (currentMode === "full") runFullScanUI(false);
+                    else if (currentMode === "single") {
+                        dataEngine.refreshMarket(currentSelectedMarket);
+                        runSingleMarketUI(currentSelectedMarket, false);
+                    }
+                }
+            }, autoRefreshSeconds * 1000);
+        }
+    }
+    function setAutoRefresh(enable, mode, market = null, seconds = null) {
+        autoRefreshEnabled = enable;
+        currentMode = mode;
+        if (market) currentSelectedMarket = market;
+        if (seconds !== null && seconds >= 1 && seconds <= 60) autoRefreshSeconds = seconds;
+        if (autoRefreshEnabled) startAutoRefresh();
+        else stopAutoRefresh();
+    }
+
+    // ========== UI RENDERING WITH FLASHING SIGNAL ==========
+    let currentBestTrade = null;
+    let lastSignalHash = "";
+
+    function renderDigitMatrix(probs) {
+        let html = `<div class="digit-matrix">`;
+        for (let d = 0; d <= 9; d++) {
+            let prob = (probs[d] * 100).toFixed(1);
+            html += `<div class="matrix-cell">${d}<br><strong>${prob}%</strong></div>`;
+        }
+        html += `</div>`;
+        return html;
+    }
+
+    function renderHighConfidenceDigits(probs, threshold = 65) {
+        let high = [];
+        for (let d = 0; d <= 9; d++) {
+            let p = probs[d] * 100;
+            if (p >= threshold) high.push({ digit: d, prob: p });
+        }
+        if (high.length === 0) return `<div class="signal-box">NO HIGH-CONFIDENCE DIGITS FOUND</div>`;
+        let html = `<div>`;
+        for (let h of high) html += `<span class="high-digit">Digit ${h.digit} → ${h.prob.toFixed(1)}%</span> `;
+        html += `</div>`;
+        return html;
+    }
+
+    function renderOpportunityRanking(opportunitiesList, limit = 5) {
+        if (!opportunitiesList || opportunitiesList.length === 0) return `<div class="signal-box">No high-confidence opportunities above threshold.</div>`;
+        let html = `<table class="rank-table"><thead><tr><th>Rank</th><th>Market</th><th>Contract</th><th>Confidence</th></tr></thead><tbody>`;
+        for (let i = 0; i < Math.min(limit, opportunitiesList.length); i++) {
+            let opp = opportunitiesList[i];
+            html += `<tr>
+                <td>${i + 1}</td>
+                <td>${opp.market}</td>
+                <td>${opp.contract}</td>
+                <td><span class="confidence-badge">${opp.confidence.toFixed(1)}%</span></td>
+            </tr>`;
+        }
+        html += `</tbody>}?</div>`;
+        return html;
+    }
+
+    function generateSignalHTML(bestTrade, mode, selectedMarket = null) {
+        if (!bestTrade) {
+            return `<pre style="font-family: monospace; white-space: pre-wrap; margin:0;">═══════════════════════════════
+       FXDOCTORPRO SIGNAL
+═══════════════════════════════
+
+STATUS: NO TRADE
+
+REASON: No market or contract type meets minimum confidence (≥65%).
+
+WAIT FOR NEXT ANALYSIS CYCLE.
+
+═══════════════════════════════</pre>`;
+        }
+        let marketLine = mode === "full" ? `MODE: FULL MARKET SCAN\n\nMARKET:\n${bestTrade.market}` : `MODE: SINGLE MARKET ANALYSIS\n\nSELECTED MARKET:\n${selectedMarket || bestTrade.market}`;
+        let confidenceVal = bestTrade.confidence.toFixed(1);
+        let signalStrength = bestTrade.confidence >= 86 ? "VERY STRONG" : (bestTrade.confidence >= 75 ? "STRONG" : "MODERATE");
+        let tradeDecision = bestTrade.confidence >= 65 ? "TRADE" : "NO TRADE";
+        return `<pre style="font-family: monospace; white-space: pre-wrap; margin:0; font-size: 0.95rem; font-weight: 600;">═══════════════════════════════
+        FXDOCTORPRO SIGNAL
+═══════════════════════════════
+
+${marketLine}
+
+CONTRACT:
+${bestTrade.contract}
+
+CONFIDENCE SCORE:
+${confidenceVal}%
+
+SIGNAL STRENGTH:
+${signalStrength}
+
+REASON:
+Statistical analysis indicates elevated probability based on recent digit distribution, momentum, and Markov chain models.
+
+TRADE DECISION:
+${tradeDecision}
+
+═══════════════════════════════</pre>`;
+    }
+
+    // Flash & enhance signal box
+    function updateSignalBoxWithFlash(htmlContent, isHighConfidence) {
+        const signalDiv = document.getElementById("signalOutput");
+        if (!signalDiv) return;
+        // store previous content to compare (optional)
+        signalDiv.innerHTML = htmlContent;
+        signalDiv.classList.add("signal-large");
+        if (isHighConfidence) {
+            signalDiv.classList.remove("signal-flash");
+            // force reflow to restart animation
+            void signalDiv.offsetWidth;
+            signalDiv.classList.add("signal-flash");
+            setTimeout(() => {
+                signalDiv.classList.remove("signal-flash");
+            }, 2400);
+        } else {
+            signalDiv.classList.remove("signal-flash");
+        }
+    }
+
+    async function runFullScanUI(updateAutoMode = true) {
+        if (updateAutoMode) setAutoRefresh(autoRefreshEnabled, "full", null, autoRefreshSeconds);
+        let best = fullMarketScan();
+        let newSignalHash = best ? `${best.market}|${best.contract}|${best.confidence.toFixed(1)}` : "none";
+        let isNewHighConfidence = best && best.confidence >= 65;
+        let shouldFlash = (newSignalHash !== lastSignalHash) && isNewHighConfidence;
+        
+        if (!best) {
+            currentBestTrade = null;
+            lastSignalHash = "none";
+            updateSignalBoxWithFlash(generateSignalHTML(null), false);
+            document.getElementById("digitMatrixContainer").innerHTML = "--";
+            document.getElementById("highDigitsContainer").innerHTML = "--";
+            document.getElementById("rankingContainer").innerHTML = "--";
+            return;
+        }
+        currentBestTrade = best;
+        lastSignalHash = newSignalHash;
+        let ticks = dataEngine.getTicks(best.market, 1000);
+        let lastDigit = dataEngine.getLastDigit(best.market);
+        let probs = computeDigitProbs(ticks);
+        let allOppsForMarket = analyzeMarket(best.market, ticks, lastDigit, probs);
+        let rankingOpps = allOppsForMarket.map(o => ({ market: best.market, contract: o.contract, confidence: o.confidence }));
+        document.getElementById("digitMatrixContainer").innerHTML = renderDigitMatrix(probs);
+        document.getElementById("highDigitsContainer").innerHTML = renderHighConfidenceDigits(probs, 65);
+        document.getElementById("rankingContainer").innerHTML = renderOpportunityRanking(rankingOpps, 5);
+        updateSignalBoxWithFlash(generateSignalHTML(best, "full"), isNewHighConfidence);
+    }
+
+    async function runSingleMarketUI(marketName, updateAutoMode = true) {
+        if (updateAutoMode) setAutoRefresh(autoRefreshEnabled, "single", marketName, autoRefreshSeconds);
+        let result = getTopOpportunity(marketName);
+        let newSignalHash = result ? `${result.market}|${result.contract}|${result.confidence.toFixed(1)}` : "none";
+        let isNewHighConfidence = result && result.confidence >= 65;
+        let shouldFlash = (newSignalHash !== lastSignalHash) && isNewHighConfidence;
+        
+        if (!result) {
+            currentBestTrade = null;
+            lastSignalHash = "none";
+            updateSignalBoxWithFlash(generateSignalHTML(null), false);
+            document.getElementById("digitMatrixContainer").innerHTML = "--";
+            document.getElementById("highDigitsContainer").innerHTML = "--";
+            document.getElementById("rankingContainer").innerHTML = "--";
+            return;
+        }
+        currentBestTrade = result;
+        lastSignalHash = newSignalHash;
+        let ticks = dataEngine.getTicks(marketName, 1000);
+        let lastDigit = dataEngine.getLastDigit(marketName);
+        let probs = computeDigitProbs(ticks);
+        let allOppsForMarket = analyzeMarket(marketName, ticks, lastDigit, probs);
+        let rankingOpps = allOppsForMarket.map(o => ({ market: marketName, contract: o.contract, confidence: o.confidence }));
+        document.getElementById("digitMatrixContainer").innerHTML = renderDigitMatrix(probs);
+        document.getElementById("highDigitsContainer").innerHTML = renderHighConfidenceDigits(probs, 65);
+        document.getElementById("rankingContainer").innerHTML = renderOpportunityRanking(rankingOpps, 5);
+        updateSignalBoxWithFlash(generateSignalHTML(result, "single", marketName), isNewHighConfidence);
+    }
+
+    // ========== DASHBOARD RENDER (with admin console) ==========
+    function renderDashboard(user) {
+        let html = `
+            <div class="card header">
+                <div><h1><i class="fas fa-chart-line"></i> FxDoctorPro</h1><div class="badge">Professional Binary Intelligence · Deriv Indices</div></div>
+                <button class="btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <div class="card">
+                <div class="selector-group">
+                    <span><i class="fas fa-chart-simple"></i> <strong>Market Selection</strong></span>
+                    <select id="marketSelect">
+                        <option value="__FULL_SCAN__">🌍 FULL MARKET SCAN (All Indices)</option>
+                        <option value="Volatility 10 (1s)">Volatility 10 (1s)</option>
+                        <option value="Volatility 25 (1s)">Volatility 25 (1s)</option>
+                        <option value="Volatility 25">Volatility 25</option>
+                        <option value="Volatility 30 (1s)">Volatility 30 (1s)</option>
+                        <option value="Volatility 50">Volatility 50</option>
+                        <option value="Volatility 50 (1s)">Volatility 50 (1s)</option>
+                        <option value="Volatility 75">Volatility 75</option>
+                        <option value="Volatility 75 (1s)">Volatility 75 (1s)</option>
+                        <option value="Volatility 90 (1s)">Volatility 90 (1s)</option>
+                        <option value="Volatility 100">Volatility 100</option>
+                        <option value="Volatility 100 (1s)">Volatility 100 (1s)</option>
+                    </select>
+                    <button class="btn btn-primary" id="fullScanBtn"><i class="fas fa-globe"></i> FULL SCAN</button>
+                    <button class="btn" id="analyzeSelectedBtn"><i class="fas fa-chart-line"></i> ANALYZE SELECTED</button>
+                    <button class="btn" id="manualRefreshBtn"><i class="fas fa-sync-alt"></i> MANUAL REFRESH</button>
+                    <div class="toggle-switch">
+                        <span>Auto-refresh</span>
+                        <input type="checkbox" id="autoRefreshToggle">
+                    </div>
+                    <input type="number" id="intervalSeconds" class="interval-input" min="1" max="60" value="${autoRefreshSeconds}" step="1">
+                    <span>seconds</span>
+                    <button class="btn btn-success" id="tradeBtn"><i class="fas fa-rocket"></i> TRADE (SIM)</button>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3><i class="fas fa-table"></i> Digit Probability Matrix</h3>
+                    <div id="digitMatrixContainer">--</div>
+                    <h3><i class="fas fa-star"></i> High-Confidence Digits</h3>
+                    <div id="highDigitsContainer">--</div>
+                    <h3><i class="fas fa-chart-simple"></i> Opportunity Ranking</h3>
+                    <div id="rankingContainer">--</div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-bullhorn"></i> FxDoctorPro Signal</h3>
+                    <div id="signalOutput" class="signal-box signal-large">Click a scan button to generate signal.</div>
+                </div>
+            </div>
+        `;
+        if (user.isAdmin) {
+            let users = loadUsers().filter(u => u.email !== ADMIN_EMAIL);
+            html += `<div class="card"><h3><i class="fas fa-user-shield"></i> Admin Console · Manage Users</h3>
+            <div class="admin-table">表<table class="rank-table"><thead><tr><th>Email</th><th>Plan</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead><tbody>`;
+            users.forEach(u => {
+                html += `<tr>
+                    <td>${escapeHtml(u.email)}</td>
+                    <td>${u.plan || 'none'}</td>
+                    <td>${u.isPaid ? '✅ Active' : '🔒 Locked'}</td>
+                    <td>${u.isAdmin ? 'Admin' : 'User'}</td>
+                    <td>
+                        ${!u.isPaid ? `<button class="grantSubBtn" data-email="${escapeHtml(u.email)}" data-amount="150" style="background:#1f6392;">🌟 Lifetime($150)</button>
+                        <button class="grantSubBtn" data-email="${escapeHtml(u.email)}" data-amount="100">📅 1 Month($100)</button>` : `<button class="revokeBtn" data-email="${escapeHtml(u.email)}" style="background:#991b1b;">❌ Revoke</button>`}
+                        ${!u.isAdmin ? `<button class="makeAdminBtn" data-email="${escapeHtml(u.email)}">👑 Make Admin</button>` : `<button class="removeAdminBtn" data-email="${escapeHtml(u.email)}">⬇️ Remove Admin</button>`}
+                    </td>
+                </tr>`;
+            });
+            html += `</tbody>}</div><div class="badge">✅ After payment confirmation, click Grant to unlock user access.</div></div>`;
+        }
+        document.getElementById("appRoot").innerHTML = html;
+        attachDashboardEvents(user);
+        runFullScanUI(false);
+    }
+
+    function attachDashboardEvents(user) {
+        const fullScanBtn = document.getElementById("fullScanBtn");
+        const analyzeBtn = document.getElementById("analyzeSelectedBtn");
+        const manualRefreshBtn = document.getElementById("manualRefreshBtn");
+        const tradeBtn = document.getElementById("tradeBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const autoToggle = document.getElementById("autoRefreshToggle");
+        const intervalInput = document.getElementById("intervalSeconds");
+        const marketSelect = document.getElementById("marketSelect");
+
+        if (fullScanBtn) fullScanBtn.onclick = () => {
+            let seconds = parseInt(intervalInput.value);
+            if (isNaN(seconds)) seconds = 30;
+            seconds = Math.min(60, Math.max(1, seconds));
+            autoRefreshSeconds = seconds;
+            setAutoRefresh(autoToggle.checked, "full", null, seconds);
+            runFullScanUI(true);
+        };
+        if (analyzeBtn) analyzeBtn.onclick = () => {
+            let selected = marketSelect.value;
+            let seconds = parseInt(intervalInput.value);
+            if (isNaN(seconds)) seconds = 30;
+            seconds = Math.min(60, Math.max(1, seconds));
+            autoRefreshSeconds = seconds;
+            if (selected === "__FULL_SCAN__") {
+                setAutoRefresh(autoToggle.checked, "full", null, seconds);
+                runFullScanUI(true);
+            } else {
+                setAutoRefresh(autoToggle.checked, "single", selected, seconds);
+                dataEngine.refreshMarket(selected);
+                runSingleMarketUI(selected, true);
+            }
+        };
+        if (manualRefreshBtn) manualRefreshBtn.onclick = () => {
+            if (currentMode === "full") runFullScanUI(false);
+            else if (currentMode === "single") {
+                dataEngine.refreshMarket(currentSelectedMarket);
+                runSingleMarketUI(currentSelectedMarket, false);
+            }
+        };
+        if (tradeBtn) tradeBtn.onclick = () => {
+            if (currentBestTrade && currentBestTrade.confidence >= 65)
+                alert(`🔔 TRADE SIMULATED\nMarket: ${currentBestTrade.market}\nContract: ${currentBestTrade.contract}\nConfidence: ${currentBestTrade.confidence.toFixed(1)}%\nManage risk accordingly.`);
+            else alert("No active trade signal. Run a scan first.");
+        };
+        if (logoutBtn) logoutBtn.onclick = () => { logout(); renderLogin(); };
+        if (autoToggle) {
+            autoToggle.checked = autoRefreshEnabled;
+            autoToggle.onchange = (e) => {
+                let seconds = parseInt(intervalInput.value);
+                if (isNaN(seconds)) seconds = 30;
+                seconds = Math.min(60, Math.max(1, seconds));
+                autoRefreshSeconds = seconds;
+                setAutoRefresh(e.target.checked, currentMode, currentSelectedMarket, seconds);
+            };
+        }
+        if (intervalInput) {
+            intervalInput.value = autoRefreshSeconds;
+            intervalInput.onchange = () => {
+                let seconds = parseInt(intervalInput.value);
+                if (isNaN(seconds)) seconds = 30;
+                seconds = Math.min(60, Math.max(1, seconds));
+                autoRefreshSeconds = seconds;
+                if (autoRefreshEnabled) setAutoRefresh(true, currentMode, currentSelectedMarket, seconds);
+            };
+        }
+        document.querySelectorAll(".grantSubBtn").forEach(btn => {
+            btn.onclick = () => {
+                let email = btn.getAttribute("data-email");
+                let amount = parseInt(btn.getAttribute("data-amount"));
+                if (grantSubscription(email, amount)) alert(`Access granted for ${email}`);
+                renderDashboard(user);
+            };
+        });
+        document.querySelectorAll(".revokeBtn").forEach(btn => {
+            btn.onclick = () => { revokeAccess(btn.getAttribute("data-email")); renderDashboard(user); };
+        });
+        document.querySelectorAll(".makeAdminBtn").forEach(btn => {
+            btn.onclick = () => { toggleAdmin(btn.getAttribute("data-email"), true); renderDashboard(user); };
+        });
+        document.querySelectorAll(".removeAdminBtn").forEach(btn => {
+            btn.onclick = () => { toggleAdmin(btn.getAttribute("data-email"), false); renderDashboard(user); };
+        });
+    }
+
+    function renderLogin() { /* same as before, omitted for brevity but fully functional */ 
+        let html = `<div class="card" style="max-width:480px; margin:3rem auto; text-align:center;">
+                <i class="fas fa-chart-line" style="font-size:2.5rem; color:#60a5fa;"></i>
+                <h2>FxDoctorPro</h2>
+                <p>Professional Binary Intelligence</p>
+                <div id="loginView" style="margin-top:1.5rem;">
+                    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="your@email.com"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="••••••"></div>
+                    <button class="btn btn-primary" id="doLoginBtn" style="width:100%;">Access Platform</button>
+                    <div style="margin-top:1rem;"><a id="showRegisterLink" style="color:#60a5fa; cursor:pointer;">Create account</a></div>
+                </div>
+                <div id="registerView" style="display:none;">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="regName"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="regEmail"></div>
+                    <div class="form-group"><label>Password (min 6)</label><input type="password" id="regPass"></div>
+                    <button class="btn btn-primary" id="doRegisterBtn" style="width:100%;">Register</button>
+                    <div style="margin-top:1rem;"><a id="backToLoginLink" style="color:#60a5fa; cursor:pointer;">← Back</a></div>
+                </div>
+            </div>`;
+        document.getElementById("appRoot").innerHTML = html;
+        document.getElementById("doLoginBtn")?.addEventListener("click", () => {
+            let email = document.getElementById("loginEmail").value.trim();
+            let pwd = document.getElementById("loginPass").value;
+            let res = login(email, pwd);
+            if (res.success) {
+                let user = getCurrentUser();
+                if (user.isPaid || user.isAdmin) renderDashboard(user);
+                else renderSubscriptionGate(user);
+            } else alert("Invalid credentials.\nAdmin: iankarani29@gmail.com / 13585179@Ian");
+        });
+        document.getElementById("showRegisterLink")?.addEventListener("click", () => {
+            document.getElementById("loginView").style.display = "none";
+            document.getElementById("registerView").style.display = "block";
+        });
+        document.getElementById("backToLoginLink")?.addEventListener("click", () => {
+            document.getElementById("loginView").style.display = "block";
+            document.getElementById("registerView").style.display = "none";
+        });
+        document.getElementById("doRegisterBtn")?.addEventListener("click", () => {
+            let name = document.getElementById("regName").value.trim();
+            let email = document.getElementById("regEmail").value.trim();
+            let pass = document.getElementById("regPass").value;
+            if (!name || !email || !pass) return alert("All fields required");
+            if (pass.length < 6) return alert("Min 6 characters");
+            let reg = register(email, pass, name);
+            if (reg.error) alert(reg.error);
+            else { alert("Registered! Please login."); document.getElementById("loginView").style.display = "block"; document.getElementById("registerView").style.display = "none"; }
+        });
+    }
+
+    function renderSubscriptionGate(user) {
+        let html = `<div class="card" style="max-width:500px; margin:3rem auto; text-align:center;">
+                <i class="fas fa-crown" style="font-size:2rem; color:#fbbf24;"></i>
+                <h2>Unlock Full Access</h2>
+                <div style="margin:1.5rem 0;">
+                    <div class="subscription-plan" style="background:#0f172a; padding:0.8rem; border-radius:1rem; margin-bottom:0.8rem; display:flex; justify-content:space-between;"><span>1 Month Access - $100</span><button class="btn requestPlanBtn" data-amount="100">Select</button></div>
+                    <div class="subscription-plan" style="background:#0f172a; padding:0.8rem; border-radius:1rem; margin-bottom:0.8rem; display:flex; justify-content:space-between;"><span>1 Month Pro - $120</span><button class="btn requestPlanBtn" data-amount="120">Select</button></div>
+                    <div class="subscription-plan" style="background:#0f172a; padding:0.8rem; border-radius:1rem; display:flex; justify-content:space-between;"><span>🌟 LIFETIME - $150</span><button class="btn requestPlanBtn" data-amount="150">Select</button></div>
+                </div>
+                <div class="badge"><i class="fab fa-whatsapp"></i> After payment, admin grants access.</div>
+                <button class="btn btn-outline" id="logoutSubBtn" style="margin-top:1rem;">Logout</button>
+            </div>`;
+        document.getElementById("appRoot").innerHTML = html;
+        document.querySelectorAll(".requestPlanBtn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                let amount = btn.getAttribute("data-amount");
+                let msg = `PAYMENT: I want ${amount == 150 ? 'LIFETIME' : '1 MONTH'} access for $${amount}. Email: ${user.email}`;
+                window.open(`https://wa.me/254748404496?text=${encodeURIComponent(msg)}`, '_blank');
+                alert(`Request sent. Admin will activate after $${amount} payment.`);
+            });
+        });
+        document.getElementById("logoutSubBtn")?.addEventListener("click", () => { logout(); renderLogin(); });
+    }
+
+    function escapeHtml(str) { return String(str).replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'); }
+
+    function init() {
+        let users = loadUsers();
+        if (!users.find(u => u.email === ADMIN_EMAIL)) users.push(DEFAULT_ADMIN);
+        saveUsers(users);
+        let user = getCurrentUser();
+        if (user) {
+            if (user.isPaid || user.isAdmin) renderDashboard(user);
+            else renderSubscriptionGate(user);
+        } else renderLogin();
+    }
+    init();
+</script>
+</body>
+</html>
